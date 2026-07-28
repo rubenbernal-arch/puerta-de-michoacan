@@ -25,3 +25,21 @@ window.addEventListener('DOMContentLoaded', () => {
     el.classList.add('play');
   });
 });
+
+// --- highlight active menu tab while scrolling through categories ---
+const menuTabs = document.querySelectorAll('.menu-tabs a');
+if (menuTabs.length) {
+  const menuSections = Array.from(menuTabs).map(a => document.querySelector(a.getAttribute('href')));
+  const tabObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const id = '#' + entry.target.id;
+      const tab = document.querySelector(`.menu-tabs a[href="${id}"]`);
+      if (!tab) return;
+      if (entry.isIntersecting) {
+        menuTabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-140px 0px -70% 0px', threshold: 0 });
+  menuSections.forEach(sec => { if (sec) tabObserver.observe(sec); });
+}

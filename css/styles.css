@@ -135,7 +135,7 @@ nav .wrap{display:flex; align-items:center; justify-content:space-between; heigh
 
 /* ---- MENU PAGE ---- */
 .menu-tabs{
-  position:sticky; top:96px; z-index:40;
+  position:sticky; top:120px; z-index:40;
   background:rgba(243,236,217,0.95);
   backdrop-filter:blur(8px);
   border-bottom:1px solid var(--line);
@@ -155,6 +155,7 @@ nav .wrap{display:flex; align-items:center; justify-content:space-between; heigh
   transition:color .2s ease, border-color .2s ease;
 }
 .menu-tabs a:hover{color:var(--ink); border-color:var(--monarch);}
+.menu-tabs a.active{color:var(--ink); border-color:var(--monarch); font-weight:500;}
 
 .menu-category{padding:80px 0;}
 .menu-category:nth-child(even){background:var(--cream-2);}

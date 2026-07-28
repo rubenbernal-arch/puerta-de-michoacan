@@ -38,7 +38,7 @@ nav{
 }
 nav .wrap{display:flex; align-items:center; justify-content:space-between; height:120px;}
 .brand{display:flex; align-items:center; gap:10px;}
-.brand img{height:88px; width:auto; display:block;}
+.brand img{height:76px; width:auto; display:block;}
 .navlinks{display:flex; gap:36px; font-size:14px; font-weight:500;}
 .navlinks a{opacity:0.75; transition:opacity .2s;}
 .navlinks a:hover{opacity:1;}

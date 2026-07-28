@@ -1,46 +1,6 @@
-// --- hero cursor-glow reveal (eased trail, not instant snap) ---
-const hero = document.getElementById('hero');
-const heroColor = document.getElementById('heroColor');
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-let targetX = 50, targetY = 50;
-let currentX = 50, currentY = 50;
-let rafId = null;
-
-function updateTarget(clientX, clientY) {
-  const rect = hero.getBoundingClientRect();
-  targetX = ((clientX - rect.left) / rect.width) * 100;
-  targetY = ((clientY - rect.top) / rect.height) * 100;
-  if (!rafId) rafId = requestAnimationFrame(tick);
-}
-
-function tick() {
-  // ease toward target — gives the glow weight/inertia instead of snapping
-  const ease = prefersReducedMotion ? 1 : 0.09;
-  currentX += (targetX - currentX) * ease;
-  currentY += (targetY - currentY) * ease;
-  heroColor.style.setProperty('--mx', currentX + '%');
-  heroColor.style.setProperty('--my', currentY + '%');
-
-  if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
-    rafId = requestAnimationFrame(tick);
-  } else {
-    rafId = null;
-  }
-}
-
-hero.addEventListener('mousemove', (e) => updateTarget(e.clientX, e.clientY));
-hero.addEventListener('mouseleave', () => updateTarget(
-  hero.getBoundingClientRect().left + hero.offsetWidth / 2,
-  hero.getBoundingClientRect().top + hero.offsetHeight / 2
-));
-hero.addEventListener('touchmove', (e) => {
-  const t = e.touches[0];
-  if (t) updateTarget(t.clientX, t.clientY);
-}, { passive: true });
-
 // --- scroll reveal for sections ---
 const revealEls = document.querySelectorAll('.reveal');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (prefersReducedMotion) {
   revealEls.forEach(el => el.classList.add('in'));
@@ -57,10 +17,11 @@ if (prefersReducedMotion) {
   revealEls.forEach(el => observer.observe(el));
 }
 
-// --- staggered entrance animation on load ---
+// --- staggered hero entrance, timed to start as the doors finish opening ---
 window.addEventListener('DOMContentLoaded', () => {
+  const delayBase = prefersReducedMotion ? 0 : 0.9; // doors animate .2s -> 1.3s, start text right after
   document.querySelectorAll('.hero-enter').forEach((el, i) => {
-    el.style.animationDelay = (i * 0.12) + 's';
+    el.style.animationDelay = (delayBase + i * 0.12) + 's';
     el.classList.add('play');
   });
 });

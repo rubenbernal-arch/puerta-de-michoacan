@@ -1,6 +1,6 @@
+// --- hero cursor-glow reveal ---
 const hero = document.getElementById('hero');
 const heroColor = document.getElementById('heroColor');
-const dot = document.getElementById('cursorDot');
 
 function setPos(x, y, rect) {
   const mx = ((x - rect.left) / rect.width) * 100;
@@ -12,8 +12,6 @@ function setPos(x, y, rect) {
 hero.addEventListener('mousemove', (e) => {
   const rect = hero.getBoundingClientRect();
   setPos(e.clientX, e.clientY, rect);
-  dot.style.left = e.clientX + 'px';
-  dot.style.top = e.clientY + 'px';
 });
 
 hero.addEventListener('mouseleave', () => {
@@ -21,10 +19,28 @@ hero.addEventListener('mouseleave', () => {
   heroColor.style.setProperty('--my', '50%');
 });
 
-// touch support: follow first finger
 hero.addEventListener('touchmove', (e) => {
   const t = e.touches[0];
   if (!t) return;
   const rect = hero.getBoundingClientRect();
   setPos(t.clientX, t.clientY, rect);
 }, { passive: true });
+
+// --- scroll reveal for sections ---
+const revealEls = document.querySelectorAll('.reveal');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (prefersReducedMotion) {
+  revealEls.forEach(el => el.classList.add('in'));
+} else {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('in'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+
+  revealEls.forEach(el => observer.observe(el));
+}

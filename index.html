@@ -11,11 +11,9 @@
 </head>
 <body>
 
-<div class="cursor-dot" id="cursorDot"></div>
-
 <nav>
   <div class="wrap">
-    <div class="brand"><span class="dot"></span>La Puerta de Michoacán</div>
+    <div class="brand"><img src="assets/img/logo-principal.png" alt="La Puerta de Michoacán"></div>
     <div class="navlinks">
       <a href="#historia">Historia</a>
       <a href="#galeria">Galería</a>
@@ -31,6 +29,10 @@
     <div class="hero-tag">Restaurant Boutique · Michoacán</div>
     <h1>La Puerta<br>de Michoacán</h1>
     <p class="hero-sub">Apoya el arte, compra lo hecho a mano.</p>
+    <div class="hero-cta">
+      <a href="#ubicacion" class="btn btn-primary">Reservar mesa</a>
+      <a href="#galeria" class="btn btn-ghost">Ver el lugar</a>
+    </div>
   </div>
   <div class="hero-color" id="heroColor">
     <div class="hero-tag">Restaurant Boutique · Michoacán</div>
@@ -42,10 +44,10 @@
 
 <section id="historia">
   <div class="wrap historia">
-    <div class="historia-img placeholder">
+    <div class="historia-img placeholder reveal">
       <!-- cuando tengas la foto: <img src="assets/img/interior.jpg" alt="Interior del restaurante"> y quita la clase "placeholder" -->
     </div>
-    <div>
+    <div class="reveal">
       <div class="eyebrow">Nuestra historia</div>
       <h2>Un lugar para comer, y para llevarte algo hecho a mano</h2>
       <p>La Puerta de Michoacán nació de una idea simple: la comida y el arte popular michoacano merecen la misma mesa. Cada platillo se sirve junto a las piezas de artesanos con los que trabajamos directamente.</p>
@@ -56,35 +58,35 @@
 
 <section id="galeria" class="tight" style="background:var(--cream-2);">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Galería</div>
       <h2>El lugar, los platillos, el detalle</h2>
     </div>
     <div class="galeria-grid">
-      <div class="g-item g1"><span>foto — comedor</span></div>
-      <div class="g-item g2"><span>platillo 1</span></div>
-      <div class="g-item g3"><span>platillo 2</span></div>
-      <div class="g-item g4"><span>detalle artesanía</span></div>
-      <div class="g-item g5"><span>exterior</span></div>
+      <div class="g-item g1 reveal"><span>foto — comedor</span></div>
+      <div class="g-item g2 reveal"><span>platillo 1</span></div>
+      <div class="g-item g3 reveal"><span>platillo 2</span></div>
+      <div class="g-item g4 reveal"><span>detalle artesanía</span></div>
+      <div class="g-item g5 reveal"><span>exterior</span></div>
     </div>
   </div>
 </section>
 
 <section id="productos">
   <div class="wrap">
-    <div class="section-head">
+    <div class="section-head reveal">
       <div class="eyebrow">Nuestros productos</div>
       <h2>Lo que distribuimos, hecho por la familia</h2>
     </div>
     <div class="productos-grid">
-      <div class="producto-card">
-        <div class="producto-mark mark-navy">SC</div>
+      <div class="producto-card reveal">
+        <div class="producto-mark"><img src="assets/img/logo-san-chepito.png" alt="San Chepito Toscano"></div>
         <h3>San Chepito Toscano</h3>
         <p>[Descripción del producto — qué es, de qué está hecho, dónde se consigue.]</p>
         <div class="producto-tag">Disponible en tienda</div>
       </div>
-      <div class="producto-card">
-        <div class="producto-mark mark-teal">PJ</div>
+      <div class="producto-card reveal">
+        <div class="producto-mark"><img src="assets/img/logo-josefinos.png" alt="Productos Josefinos"></div>
         <h3>Productos Josefinos</h3>
         <p>[Descripción del producto — qué es, de qué está hecho, dónde se consigue.]</p>
         <div class="producto-tag">Disponible en tienda</div>
@@ -95,7 +97,7 @@
 
 <section id="ubicacion" class="tight">
   <div class="wrap">
-    <div class="ubicacion">
+    <div class="ubicacion reveal">
       <div class="ubicacion-info">
         <div class="eyebrow">Ubicación</div>
         <h2>Visítanos</h2>

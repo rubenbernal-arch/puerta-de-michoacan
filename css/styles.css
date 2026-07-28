@@ -134,6 +134,22 @@ nav .wrap{display:flex; align-items:center; justify-content:space-between; heigh
 }
 
 /* ---- SECTION generic ---- */
+.page-header{
+  padding:64px 0 0;
+  text-align:center;
+}
+.page-header .eyebrow{justify-content:center; display:flex;}
+.page-header h1{font-size:clamp(32px,5vw,56px); margin-top:10px;}
+.page-header .back-link{
+  display:inline-block;
+  margin-top:20px;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:12px;
+  letter-spacing:0.05em;
+  color:var(--ink-soft);
+  border-bottom:1px solid var(--line);
+}
+.page-header .back-link:hover{color:var(--ink); border-color:var(--ink);}
 section{padding:110px 0;}
 section.tight{padding:80px 0;}
 .section-head{max-width:600px; margin-bottom:56px;}
@@ -207,7 +223,30 @@ section.tight{padding:80px 0;}
 .g4{background:linear-gradient(150deg,var(--rose),var(--navy));}
 .g5{background:linear-gradient(150deg,var(--cream-2),var(--monarch));}
 
-/* ---- PRODUCTOS: dedicated sections per brand ---- */
+/* ---- PRODUCTOS: home teaser (links out to dedicated pages) ---- */
+.productos-teaser{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px;
+}
+@media (max-width:760px){ .productos-teaser{grid-template-columns:1fr;} }
+.producto-card-mini{
+  display:flex; align-items:center; gap:20px;
+  background:#FFFDF6;
+  border:1px solid var(--line);
+  border-radius:6px;
+  padding:24px 28px;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.producto-card-mini:hover{transform:translateY(-3px); box-shadow:0 12px 28px rgba(27,42,56,0.08);}
+.producto-card-mini img{height:56px; width:auto; max-width:120px; object-fit:contain; flex-shrink:0;}
+.producto-card-mini span{
+  font-family:'Fraunces', serif; font-size:18px; color:var(--ink);
+  display:flex; align-items:center; gap:8px;
+}
+.producto-card-mini i{font-style:normal; color:var(--monarch); font-size:16px;}
+
+/* ---- PRODUCTOS: dedicated sections per brand (used on san-chepito.html / josefinos.html) ---- */
 .producto-media{
   display:flex; align-items:center; justify-content:center;
   background:#FFFDF6;
@@ -215,8 +254,9 @@ section.tight{padding:80px 0;}
   border-radius:6px;
   padding:48px;
   aspect-ratio:4/3;
+  overflow:hidden;
 }
-.producto-media img{max-width:100%; max-height:220px; width:auto; height:auto; object-fit:contain;}
+.producto-media img{display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain;}
 .producto-section h2{font-size:clamp(26px,3.6vw,38px); margin-top:10px;}
 .producto-section p{color:var(--ink-soft); margin-top:16px; font-size:16px;}
 .producto-tag{

@@ -1,34 +1,46 @@
-// --- hero cursor-glow reveal ---
+// --- hero cursor-glow reveal (eased trail, not instant snap) ---
 const hero = document.getElementById('hero');
 const heroColor = document.getElementById('heroColor');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function setPos(x, y, rect) {
-  const mx = ((x - rect.left) / rect.width) * 100;
-  const my = ((y - rect.top) / rect.height) * 100;
-  heroColor.style.setProperty('--mx', mx + '%');
-  heroColor.style.setProperty('--my', my + '%');
+let targetX = 50, targetY = 50;
+let currentX = 50, currentY = 50;
+let rafId = null;
+
+function updateTarget(clientX, clientY) {
+  const rect = hero.getBoundingClientRect();
+  targetX = ((clientX - rect.left) / rect.width) * 100;
+  targetY = ((clientY - rect.top) / rect.height) * 100;
+  if (!rafId) rafId = requestAnimationFrame(tick);
 }
 
-hero.addEventListener('mousemove', (e) => {
-  const rect = hero.getBoundingClientRect();
-  setPos(e.clientX, e.clientY, rect);
-});
+function tick() {
+  // ease toward target — gives the glow weight/inertia instead of snapping
+  const ease = prefersReducedMotion ? 1 : 0.09;
+  currentX += (targetX - currentX) * ease;
+  currentY += (targetY - currentY) * ease;
+  heroColor.style.setProperty('--mx', currentX + '%');
+  heroColor.style.setProperty('--my', currentY + '%');
 
-hero.addEventListener('mouseleave', () => {
-  heroColor.style.setProperty('--mx', '50%');
-  heroColor.style.setProperty('--my', '50%');
-});
+  if (Math.abs(targetX - currentX) > 0.05 || Math.abs(targetY - currentY) > 0.05) {
+    rafId = requestAnimationFrame(tick);
+  } else {
+    rafId = null;
+  }
+}
 
+hero.addEventListener('mousemove', (e) => updateTarget(e.clientX, e.clientY));
+hero.addEventListener('mouseleave', () => updateTarget(
+  hero.getBoundingClientRect().left + hero.offsetWidth / 2,
+  hero.getBoundingClientRect().top + hero.offsetHeight / 2
+));
 hero.addEventListener('touchmove', (e) => {
   const t = e.touches[0];
-  if (!t) return;
-  const rect = hero.getBoundingClientRect();
-  setPos(t.clientX, t.clientY, rect);
+  if (t) updateTarget(t.clientX, t.clientY);
 }, { passive: true });
 
 // --- scroll reveal for sections ---
 const revealEls = document.querySelectorAll('.reveal');
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 if (prefersReducedMotion) {
   revealEls.forEach(el => el.classList.add('in'));
@@ -44,3 +56,11 @@ if (prefersReducedMotion) {
 
   revealEls.forEach(el => observer.observe(el));
 }
+
+// --- staggered entrance animation on load ---
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.hero-enter').forEach((el, i) => {
+    el.style.animationDelay = (i * 0.12) + 's';
+    el.classList.add('play');
+  });
+});

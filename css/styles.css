@@ -160,6 +160,42 @@ nav .wrap{display:flex; align-items:center; justify-content:space-between; heigh
 }
 .menu-photo.wide{flex:1 1 100%; max-width:100%; aspect-ratio:16/7;}
 
+/* ---- GALERIA PAGE (full) ---- */
+.gallery-section-label{
+  text-align:center;
+  font-family:'Fraunces', serif;
+  font-style:italic;
+  font-size:22px;
+  color:var(--ink);
+  margin:56px 0 24px;
+}
+.gallery-section-label:first-of-type{margin-top:0;}
+.full-gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+  gap:18px;
+}
+.full-gallery-item{
+  aspect-ratio:4/3;
+  border-radius:6px;
+  overflow:hidden;
+  position:relative;
+  border:1px solid var(--line);
+  transition:transform .3s ease;
+}
+.full-gallery-item:hover{transform:scale(1.02);}
+.full-gallery-item img{width:100%; height:100%; object-fit:cover; display:block;}
+.full-gallery-item span{
+  position:absolute; left:0; right:0; bottom:0;
+  padding:10px 12px;
+  background:linear-gradient(to top, rgba(0,0,0,0.6), rgba(0,0,0,0));
+  color:#fff;
+  font-family:'IBM Plex Mono', monospace;
+  font-size:11px;
+  letter-spacing:0.03em;
+  text-transform:uppercase;
+}
+
 /* ---- MENU PAGE ---- */
 .menu-tabs{
   position:sticky; top:120px; z-index:40;

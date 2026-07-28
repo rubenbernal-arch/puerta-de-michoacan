@@ -64,8 +64,10 @@ nav .wrap{display:flex; align-items:center; justify-content:space-between; heigh
 }
 .hero-color{
   background:linear-gradient(135deg, var(--navy) 0%, var(--teal) 55%, var(--monarch) 100%);
-  -webkit-mask-image:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%), black 0%, black 35%, transparent 72%);
-  mask-image:radial-gradient(circle 220px at var(--mx,50%) var(--my,50%), black 0%, black 35%, transparent 72%);
+  opacity:0.88;
+  -webkit-mask-image:radial-gradient(circle 130px at var(--mx,50%) var(--my,50%), black 0%, transparent 100%);
+  mask-image:radial-gradient(circle 130px at var(--mx,50%) var(--my,50%), black 0%, transparent 100%);
+  transition:opacity .3s ease;
 }
 .hero-tag{
   font-family:'IBM Plex Mono', monospace;
